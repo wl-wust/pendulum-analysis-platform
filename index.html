@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>三线摆大摆角周期修正 · 数据分析平台</title>
+</div>
+<script src="chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}:root{--bg:#f4f6fa;--card:#fff;--border:#dce2ed;--text:#1a1f2e;--muted:#6b7280;--primary:#2563eb;--accent:#10b981;--danger:#ef4444;}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);padding:24px;line-height:1.6;}.container{max-width:1440px;margin:0 auto;}header{text-align:center;padding:32px 0 24px;border-bottom:2px solid var(--border);margin-bottom:32px;}header h1{font-size:1.75rem;font-weight:700;}header p{color:var(--muted);font-size:.9rem;}.tabs{display:flex;gap:4px;margin-bottom:28px;border-bottom:2px solid var(--border);overflow-x:auto;}.tab{padding:10px 20px;cursor:pointer;border:none;background:transparent;font-size:.9rem;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;}.tab:hover{color:var(--text);}.tab.active{color:var(--primary);border-bottom-color:var(--primary);}.panel{display:none;}.panel.active{display:block;}.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;}.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;}.card h3{font-size:1rem;font-weight:600;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}.card h4{font-size:.9rem;font-weight:600;margin-bottom:10px;}label{display:block;font-size:.82rem;font-weight:500;color:var(--muted);margin-bottom:4px;}input,select{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:.9rem;background:#fff;}input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15);}.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border:none;border-radius:6px;font-size:.85rem;font-weight:500;cursor:pointer;}.btn-primary{background:var(--primary);color:#fff;}.btn-accent{background:var(--accent);color:#fff;}.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}.btn-sm{padding:5px 12px;font-size:.8rem;}.btn-danger{background:var(--danger);color:#fff;}.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}.mt-8{margin-top:8px;}table{width:100%;border-collapse:collapse;font-size:.85rem;}th,td{text-align:center;padding:8px 6px;border:1px solid var(--border);}th{background:#f8fafd;font-weight:600;color:var(--muted);font-size:.82rem;}td input{width:100%;padding:5px 6px;font-size:.82rem;border:1px solid var(--border);border-radius:4px;text-align:center;}.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}.stat-item{background:var(--bg);border-radius:6px;padding:12px;text-align:center;}.stat-item .val{font-size:1.3rem;font-weight:700;color:var(--primary);}.stat-item .lbl{font-size:.75rem;color:var(--muted);margin-top:2px;}.chart-container{position:relative;height:360px;.report-section{margin-bottom:22px;}.report-section h4{color:#2563eb;font-size:.95rem;font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;}.report-section table{width:100%;border-collapse:collapse;margin:8px 0;}.report-title{font-size:1.1rem;font-weight:700;color:#1a1f2e;text-align:center;padding:16px 0 8px;}.report-subtitle{font-size:.9rem;color:#6b7280;text-align:center;margin-bottom:16px;}.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:.82rem;color:#6b7280;margin-bottom:16px;padding:12px 16px;background:#f8fafd;border-radius:6px;border:1px solid #dce2ed;}}.highlight{
+#sampleDropdown div:hover{background:#f4f6fa;}
+.report-section{margin-bottom:22px;}.report-section h4{color:#2563eb;font-size:.95rem;font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;}.report-section table{width:100%;border-collapse:collapse;margin:8px 0;}.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:.82rem;color:#4b5563;margin-bottom:20px;padding:12px 16px;background:#f8fafd;border-radius:6px;border:1px solid #dce2ed;}background:#dbeafe;padding:2px 6px;border-radius:3px;font-weight:600;}
+@media(max-width:768px){.row{grid-template-columns:1fr;}body{padding:12px;}.card{padding:16px;}table{font-size:.78rem;}th,td{padding:5px 3px;}}
+</style></head><body><div class="container">
+<header><h1>三线摆大摆角周期修正 · 数据分析平台</h1><p>T(&theta;) vs &theta;² 线性拟合 — 误差计算 — 不确定度分析 — 实验报告生成</p></header>
+<div class="tabs" id="tabs">
+<button class="tab active" data-panel="input">📋 数据录入</button>
+<button class="tab" data-panel="fit">📈 拟合分析</button>
+<button class="tab" data-panel="stats">📊 不确定度</button>
+
+<button class="tab" data-panel="report">📄 实验报告</button>
+<button class="tab" data-panel="basic">📊 基础数据</button>
+<button class="tab" data-panel="compare">📊 N比较</button></div>
+<div class="panel active" id="panel-input">
+<div class="row"><div class="card"><h3>装置参数</h3><div class="input-group">
+<div><label>上盘回转半径 R (mm)</label><input type="number" id="paramR" value="42.00" step="0.01"></div>
+<div><label>下盘回转半径 r (mm)</label><input type="number" id="paramr" value="102.80" step="0.01"></div>
+<div><label>垂直高度 H (mm)</label><input type="number" id="paramH" value="410.00" step="0.01"></div>
+<div><label>系统总质量 m (g)</label><input type="number" id="paramm" value="855.0" step="0.1"></div><div><label>下盘质量 m₀ (g)</label><input type="number" id="paramM0" value="560.0" step="0.1"></div>
+<div><label>下盘单独周期 T₀_disk (s，可选)</label><input type='number' id='paramT0Disk' value='' step='0.0001' placeholder='留空则不计算物体转动惯量'></div>
+<div><label>重力加速度 g (m/s²)</label><input type="number" id="paramg" value="9.80" step="0.01"></div>
+<div><label>全振动次数 n</label><input type="number" id="paramN" value="40" step="1"></div></div></div>
+<div class="card"><h3>操作提示</h3><ul style="font-size:.85rem;color:var(--muted);padding-left:18px;line-height:1.8;">
+<li>依次输入各摆角 &theta;（度）及对应的多组周期测量值 T (s)</li>
+<li>每个摆角可添加多组重复测量数据</li>
+<li>系统自动计算均值、标准差、进行 T(&theta;)-&theta;² 线性拟合</li>
+<li>拟合截距 = 零摆角理想周期 T₀</li>
+<li>拟合斜率 = T₀ / 16（理论预测值）</li>
+<li>支持导出完整实验报告（含不确定度分析）</li></ul></div></div>
+<div class="card">
+<div class="flex" style="justify-content:space-between;margin-bottom:12px;">
+<h3>实验数据</h3><div class="flex">
+<button class="btn btn-primary btn-sm" onclick="addRow()">+ 添加角度</button>
+<div style="position:relative;display:inline-block;">
+  <button class="btn btn-outline btn-sm" id="sampleBtn" onclick="toggleSampleDropdown()">📥 载入示例 ▾</button>
+  <div id="sampleDropdown" style="display:none;position:absolute;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:6px;z-index:100;min-width:180px;box-shadow:0 4px 12px rgba(0,0,0,.1);">
+    <div onclick="loadCustomSample()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📝 自定义示例</div>
+    <div onclick="loadRingSample()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 典型事例1（圆环）</div>
+    <div onclick="loadDiskSample()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 典型事例2（圆盘）</div>
+    <div onclick="loadSampleN20()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 N=20 次（下悬盘）</div>     <div onclick="loadSampleN30()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 N=30 次（模拟数据）</div>     <div onclick="loadSampleN50()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;border-bottom:1px solid var(--border);transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 N=50 次（模拟数据）</div>     <div onclick="loadSampleN70()" style="padding:10px 16px;cursor:pointer;font-size:.85rem;transition:background .15s;" onmouseover="this.style.background='#f4f6fa'" onmouseout="this.style.background='#fff'">📊 N=70 次（模拟数据）</div>
+  </div>
+</div>
+<button class="btn btn-outline btn-sm" onclick="clearAll()">🗑️ 清空</button></div></div>
+<div style="overflow-x:auto;"><table id="data-table"><thead><tr>
+<th style="width:50px;">N (次)</th><th style="width:60px;">θ (°)</th><th colspan="5">周期 T₁ – T₅ (s)</th><th style="width:50px;">操作</th></tr></thead><tbody id="data-tbody"></tbody></table></div>
+<div class="flex mt-8"><button class="btn btn-accent" onclick="runAnalysis()">▶ 开始分析</button></div></div></div>
+<div class="panel" id="panel-fit"><div class="row">
+<div class="card"><h3>拟合结果</h3><div id="fit-summary" style="font-size:.9rem;"><p style="color:var(--muted);">请先录入数据并点击"开始分析"。</p></div></div>
+<div class="card"><h3>关键参数</h3><div class="stat-grid" id="key-stats">
+<div class="stat-item"><div class="val">—</div><div class="lbl">理想周期 T₀ (s)</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">拟合斜率</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">R²</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">修正前 J (kg·m²)</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">修正后 J₀ (kg·m²)</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">周期修正幅度</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">下盘 J₀ (kg·m²)</div></div>
+<div class="stat-item"><div class="val">—</div><div class="lbl">物体 J (kg·m²)</div></div></div></div></div>
+<div class="card"><h3>T(&theta;) – &theta;² 线性拟合图</h3><div class="chart-container"><canvas id="fitChart"></canvas></div></div>
+<div class="card mt-16"><h3>残差图</h3><div class="chart-container"><canvas id="residualChart"></canvas></div></div></div>
+<div class="panel" id="panel-stats"><div class="row">
+<div class="card"><h3>不确定度评定</h3><div id="uncertainty-summary" style="font-size:.9rem;"><p style="color:var(--muted);">请先完成数据分析。</p></div></div>
+<div class="card"><h3>误差来源分析</h3><div id="error-analysis" style="font-size:.9rem;"><p style="color:var(--muted);">请先完成数据分析。</p></div></div></div>
+<div class="card"><h3>数据明细表</h3><div style="overflow-x:auto;"><table id="detail-table"><thead><tr>
+<th>&theta; (°)</th><th>&theta; (rad)</th><th>&theta;² (rad²)</th><th>平均 T (s)</th><th>&sigma; (s)</th><th>预测 T (s)</th><th>残差 (s)</th></tr></thead><tbody id="detail-tbody"></tbody></table></div></div></div>
+
+        <div class="panel" id="panel-report">
+        <div class="flex" style="justify-content:space-between;margin-bottom:16px;">
+        <h3>实验报告 (HTML 格式)</h3>
+        <button class="btn btn-accent" onclick="exportReport()">📥 导出报告</button></div>
+        <div class="card" id="report-content"><p style="color:var(--muted);">请先完成数据分析。</p></div></div></div>
+        <div class="panel" id="panel-basic">
+        <div class="card">
+        <h3>📖 典型实验案例：朱瑜（三线摆大摆角测量）</h3>
+        <div id="basic-data-content">
+        <p style="color:var(--muted);">请点击“载入示例 → 典型实验案例”加载数据后查看。</p>
+        </div></div></div>
+        <div class="panel" id="panel-compare">
+        <div class="card">
+        <h3>📊 N 比较分析</h3>
+        <div id="comparison-content"><p style="color:var(--muted);">暂无比较数据，请多次点击“开始分析”后查看。</p></div>
+        <button class="btn btn-danger btn-sm" onclick="clearComparison()" style="margin-top:12px;">🗑️ 清除比较数据</button>
+        </div></div>
+        <script src="app.js"></script></body></html>
+
